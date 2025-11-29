@@ -1,0 +1,39 @@
+<DOCTYPE html>
+<html>
+<head>
+<title>Login</title>
+<style>
+body{font-family:sans-serif;display:
+flex;height:100vh;justify-content:center;
+align-items:center;}
+form{border:1px solid #ccc;padding:
+20px;width:250px;}
+input{width:100%;padding:8px;}
+</style>
+</head>
+<body>
+<form onsubmit="login(event)">
+<h3>Admin Login</h3>
+<input type="text" id="user"
+placeholder="Username" required>
+<input type="password" id="pass"
+placeholder="password" required>
+<button type="submit">Login</button>
+<p id="msg" style="color:red;"</p>
+</form>
+
+<script>
+function login(e){
+  e.preventDefault()
+  if(document.getElementById("user").value==="admin"&&document.get
+  ElementById("pass").value==="1234")
+{
+     localStorage.setItem("logged","true")
+     location.href="admin.html"
+ }else{
+   document.getElementById("msg").textContent="Invalid login"
+ }
+}
+</script>
+</body>
+</html>

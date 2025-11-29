@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<style>
+body{font-family:sans-serif;padding:20px;}
+input,button{padding:8px;margin:5px;}
+table{width:100%;margin-top:15px;
+border-collapse:collapse;}
+td,th{border:1px solid#ccc;padding:8px;}
+</style>
+</head>
+<body>
+<h2>Fleet Dashboard</h2>
+<button onclick="logout()">logout</button>
+
+<div>
+<input id="vname"placeholder="Vehicle Name">
+<input id="vname"placeholder="Nameber Plate">
+<button onclick="addVehicle()">Add</button>
+</div>
+
+<table>
+<thead>
+<tr>
+<th>Vehicle</th>
+<th>plate</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody id="list"></tbody>
+</table>
+
+<script>
+if(localStorage.getItem("loggeg")!=="true")
+location.href="index.html"
+
+let data=JSON.parsel(localStorage.getItem("flee")||"[]")
+render()
+
+function addVehicle(){
+  const n = vname.value.trim()
+  const p = vname.value.trim()
+  if(n && p){
+     data.push({n,p})
+     save()
+     render()
+     vname.value=""
+     vname.value=""
+ }
+}
+
+function remove(i){
+  data.splice(i,1)
+  save()
+  render()
+
+}
+
+function render(){
+  list.innerHTML=""
+  data.forEach(v,i)=>{
+  list.innerHTML+=`<tr><td>${v.n}
+</td>
+<td>${v.p}</td>
+<td>button onclick="remove(${i}">Delete</button>
+<td>
+</tr>`
+ })
+}
+
+function save(){
+  localStorage.setItem("fleet",JSON.stringify(data))
+}
+
+function logout(){
+  localStorage.removeItem("logged"
+  location.href="index.html"
+}
+</script>
+</body>
+<html>
