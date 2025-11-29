@@ -19,12 +19,22 @@ td,th{border:1px solid#ccc;padding:8px;}
 <h2>Fleet Dashboard</h2>
 <button onclick="logout()">logout</button>
 
-<div>
-<input id="vname"placeholder="Vehicle Name">
-<input id="vname"placeholder="Nameber Plate">
-<button onclick="addVehicle()">Add</button>
+<div style="Width:250px;backgrund:#f2f2f2;padding:20px;margin-top:60px;">
+  <h3>Add Fleet</h3>
+  <input id="reg"placeholder="Reg No of Vechile">
+  <select id="cat"
+    <option>Auto</select>option>
+    <option>Car</select>option>
+    <option>Bus</select>option>
+</select>
+<input id="driver"placeholder="Driver NAME">
+<select id="avail">
+  <option>Available</option>
+  <option>Unavailable</option>
+</select>
+<button onclick="addFleet()">Add Fleet</button>
 </div>
-
+    
 <table>
 <thead>
 <tr>
@@ -43,15 +53,23 @@ location.href="index.html"
 let data=JSON.parsel(localStorage.getItem("flee")||"[]")
 render()
 
-function addVehicle(){
-  const n = vname.value.trim()
-  const p = vname.value.trim()
-  if(n && p){
-     data.push({n,p})
-     save()
-     render()
-     vname.value=""
-     vname.value=""
+function addFleet(){
+  const r = reg.value.trim()
+  const c = cat.value.trim()
+  const d = driver.value.trim()
+  const a = avail.value
+  if(!r||!c||!d)return
+  container.innerHTML +=`
+  <div style="width:30%;border:1px solid#ccc;padding:15px:border-radius:5px;">
+    <h4>${r}</h4>
+    <p>Category:${c}</p>
+    <p>Driver:${d}</p>
+    <p>Status:${a}</p>
+  </div>
+  reg.value=""
+  cat.value=""
+  driver.value=""
+    
  }
 }
 
@@ -86,3 +104,4 @@ function logout(){
 </body>
 
 <html>
+
